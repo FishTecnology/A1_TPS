@@ -14,10 +14,10 @@ namespace TopDown
             if (other.isTrigger)
                 return;
             //Living monobehavior
-            CharacterStats health = other.GetComponent<CharacterStats>();
-            if (health)
+            CharacterStats charaStats = other.GetComponent<CharacterStats>();
+            if (charaStats)
             {
-                health.ReduceHP(_damage);
+                charaStats.ReduceHP(_damage);
             }
         }
     }

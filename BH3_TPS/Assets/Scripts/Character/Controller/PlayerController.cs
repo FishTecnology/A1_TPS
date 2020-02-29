@@ -9,33 +9,27 @@ using TopDown;
 ///不同角色需集成本Controller
 ///或者说，所有的角色的共有行为都在这里？——Controller里
 /// </summary>
-public class PlayerController : Controller
-    {
-        [SerializeField]
-        float _inputDamping = 6f;
-        [SerializeField]
-        float _inputThreshold = 0.2f;
+public class PlayerController : Controller//InputAction更为贴切
+ {
+   [SerializeField]float _inputDamping = 6f;
+   [SerializeField]float _inputThreshold = 0.2f;
 
-      public  WeaponHandler _weaponHolder;
+   [SerializeField]  WeaponHandler _wpHandler;//骑士不死于徒手
+    //崩坏学园2里面的徽章，无武器的状态下可以打出武器的伤害
 
-        InteractionLogic _interactionLogic;
+    InteractionLogic _interactionLogic;
 
-        UnityEngine.GameObject _mainCamera;
+     Camera _mainCamera;
 
-        float _lastH;
-        float _lastV;
-         Vector3 _input;
+    public WeaponHandler GetWeapon { get { return _wpHandler; } }
 
-    bool _jump;
-
-    public WeaponHandler GetWeapon { get { return _weaponHolder; } }
-
+    float _lastH = 0;
+    float _lastV = 0;
 
     #region Override
     protected override void Awake()
     {
         base.Awake();
-        Init();
     }
     protected override void Start()
     {
@@ -54,23 +48,26 @@ public class PlayerController : Controller
     #endregion
 
 
-    public void Init()
+    public override void InitCharacter()
     {
-
-        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        base.InitCharacter();
+        _mainCamera = Camera.main;
         InputManager.useMobileInputOnNonMobile = true;
+        
     }
 
     public void HandleMovement()
     {
-        if (IsDead)
-            return;
+        Vector3 _input = new Vector3();//0,0,0
+
+
+        if (IsDead) { return; }
 
         // Store the input axes.
         float h = InputManager.GetAxis("Horizontal", true);
         float v = InputManager.GetAxis("Vertical", true);
 
-        if (!CanControl || !_Animator.CanMove)
+        if (!CanControl || !CanMove)
         {
             h = 0;
             v = 0;
@@ -79,6 +76,7 @@ public class PlayerController : Controller
         }
         else
         {
+            #region you are't going to like this.....
             if (Mathf.Abs(h) < _inputThreshold)
                 h = 0;
 
@@ -102,26 +100,26 @@ public class PlayerController : Controller
                 // we use world-relative directions in the case of no main camera
                 _input = v * Vector3.forward + h * Vector3.right;
             }
-        }
+            #endregion
 
-        OnMove.Invoke(new Vector3(v,0,h));
+            Move(new Vector3(h, 0, v));
+        }
     }
 
     public void HandleSkill()
     {
 
-        if (IsDead)
-            return;
+        if (IsDead){ return; }
+
 
         if (InputManager.GetButtonDown("Jump"))
         {
-            //Can Jump?
+            if (CanJump)
+            {
+                Jump();
+            }
         }
-        if (_jump)// // jump needs to be called after move cause it effects the grounded values etc., it also needed to be called in fixed update
-        {
-            Jump();
-        }
-        _jump = false;
+       
 
         if (InputManager.GetButtonDown("Fire1"))
         {

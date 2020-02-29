@@ -6,13 +6,19 @@ using UnityEngine;
 /// 角色技能基类
 /// </summary>
 [CreateAssetMenu(menuName ="Character/Ability")]
-public class AbilityBase : FSMState
+public class AbilityBase : State
     //FSMState
 {
-    //SFX
+   protected Controller m_Controller;
+    //==============Get=========
+
+
+    //===============Config===========
     public AudioClip AbilityStart;
     public AudioClip AbilityInProgress;
     public AudioClip AbilityStop;
+
+
 
     #region Override
     public override void OnEnter()
@@ -24,16 +30,19 @@ public class AbilityBase : FSMState
     }
     public override void Tick()
     {
-        throw new System.NotImplementedException();
+      
     }
     #endregion
 
 
 
-    //======================Actions==================
+    //======================Actions Getnecessary Components==================
     protected virtual void Init()
     {
-
+        if (m_Controller==null)
+        {
+            m_Controller = m_Controller.GetController;
+        }
     }
     protected virtual void InitAnimator()
     {
@@ -43,8 +52,6 @@ public class AbilityBase : FSMState
     {
 
     }
-
-
     //=================AC  SFX=================
 
 

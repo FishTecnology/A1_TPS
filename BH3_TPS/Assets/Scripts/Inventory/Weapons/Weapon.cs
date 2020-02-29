@@ -8,6 +8,11 @@ using Random = UnityEngine.Random;
 
     public class Weapon : MonoBehaviour
     {
+    //====DATA=========
+    public WeaponConfig wpConfig;
+    //=========FSM
+    public StateSystem wpFSM = new StateSystem();
+
     [Header("Config")]
         [SerializeField]
         protected int _damageOnHit = 10;
@@ -32,6 +37,10 @@ using Random = UnityEngine.Random;
         protected float _lastAttack;
         protected AudioSource _audioObject;
         protected BoxCollider _collider;
+    void Awake()
+    {
+        wpFSM.InitFSM();
+    }
 
         void Start()
         {
@@ -44,8 +53,9 @@ using Random = UnityEngine.Random;
         }
 
         void Update()
-        {
-        }
+    {
+        wpFSM.Tick(wpFSM.GetCurState);
+    }
 
         void OnTriggerEnter(Collider other)
         {

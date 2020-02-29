@@ -4,6 +4,18 @@ using UnityEngine;
 
 public abstract class WeaponBase:MonoBehaviour
 {
+    public string WeaponName;
+    public enum TriggerMode
+    {
+        Semi, Auoto
+    }
+
+    public bool useMag;
+    public int magSize;
+
+    //握把
+    public Transform LeftHandle;
+    public Transform RightHandle;
 
     public WeaponData wpData;
 

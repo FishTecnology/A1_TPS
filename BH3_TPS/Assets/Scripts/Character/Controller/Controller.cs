@@ -9,28 +9,42 @@ public abstract class Controller : MonoBehaviour{
     protected CharacterAniamtor _Animator;
     protected Locomotion _locomotion;
 
-   // public LayerMask movementMask;//可点击层
-   //    public LayerMask iteractionMask;
+    // public LayerMask movementMask;//可点击层
+    //    public LayerMask iteractionMask;
 
     //B FSM执行
     //public State[] fsm;//Like Behavior Graph?
 
-    protected FSMSystem fsm;
+    // protected FSMSystem fsm;
 
+    protected StateSystem fsm = new StateSystem();
     //C 事件监听
-    public UnityAction<Vector3> OnMove;
+
     public UnityAction<float> OnHit;
 
 
-    //==========Property================
+    //==========Get================
 
-    protected bool _canControl = true;
-    public bool CanControl{ 
+    public Controller GetController { get { return this; } }
+
+    protected  bool _canControl = true;
+    public  bool CanControl{ 
         get{return _canControl;}
         set{ _canControl = value;}
      }
-
-    protected bool IsDead { get { return _stats.IsDead; } }
+    public  bool IsGround {
+       get { return _locomotion.IsGround; }
+    }
+    public  bool CanJump
+    {
+        get { return true; }
+    }
+    public bool CanMove
+    {
+        get { return true; }
+    }
+    public virtual  bool IsDead {
+        get { return _stats.IsDead; } }
 
     #region Unity Thread
     protected virtual void Awake()
@@ -49,7 +63,7 @@ public abstract class Controller : MonoBehaviour{
     
     }
     #endregion
-    protected virtual void InitCharacter()
+    public virtual void InitCharacter()
     {
         if (!Application.isPlaying) { return; }
 
@@ -88,35 +102,29 @@ public abstract class Controller : MonoBehaviour{
     
     protected virtual void RegisterEvent()//注册基础必备的Event
     {
-        OnMove += Move;
+        
     }
     //================通用行为事件=========
-    protected virtual bool IsGround()
-    {
 
-        return _locomotion.IsGround;
-    }
 
     protected virtual void Move(Vector3 input)
     {
-        Debug.Log(input.x);
-        if (!IsDead)
+        if (CanControl&&!IsDead)
         {
-            //Animator
             _Animator.Move(input);
-            //
             _locomotion.Move(input);
-            
         }
-       
+     
     }
 
     protected virtual void Jump()
-    {
-        Debug.Log("Jump is decrepted will be changing to state");
+    {/* jump needs to be called after move
+        cause it effects the grounded values etc., 
+        it also needed to be called in fixed update
+        */
+    Debug.Log("Jump is decrepted will be changing to state");
     }
 
-    //====Rigi
    
     protected virtual void Use()
     {

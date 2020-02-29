@@ -25,7 +25,7 @@ public class CharacterAniamtor : MonoBehaviour
 
     protected Animator _animator;
 
-
+    //====================Get==================
     /// <summary>
     /// 等待外部输入判断是否在攻击，是否需要播放攻击动画
     /// </summary>
@@ -65,9 +65,7 @@ public class CharacterAniamtor : MonoBehaviour
         get { return true; }
     }
 
-    //=============================Interact===================
-
-    protected WeaponHandler _weaponHolder;
+    protected WeaponHandler _weaponHolder;//Interact
     public WeaponHandler WeaponHolder
     {
         get { return _weaponHolder; }

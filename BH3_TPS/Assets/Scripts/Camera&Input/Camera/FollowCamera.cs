@@ -1,9 +1,30 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 [ExecuteInEditMode]
 public class FollowCamera : MonoBehaviour
 {
+    [System.Serializable]
+    public struct ZoomByAspectRatioSetting : IComparable
+    {
+        public int width;
+        public int height;
+        public float zoomDistance;
+
+        public float Aspect()
+        {
+            return (float)width / (float)height;
+        }
+
+        public int CompareTo(object obj)
+        {
+            if (!(obj is ZoomByAspectRatioSetting))
+                return 0;
+            return Aspect().CompareTo(((ZoomByAspectRatioSetting)obj).Aspect());
+        }
+    }
+
     public Camera targetCamera;
     public Transform target;
     public Vector3 targetOffset;
@@ -133,25 +154,5 @@ public class FollowCamera : MonoBehaviour
         // Update position & rotation
         CacheTransform.position = wantedPosition;
         CacheTransform.rotation = wantedRotation;
-    }
-
-    [System.Serializable]
-    public struct ZoomByAspectRatioSetting : System.IComparable
-    {
-        public int width;
-        public int height;
-        public float zoomDistance;
-
-        public float Aspect()
-        {
-            return (float)width / (float)height;
-        }
-
-        public int CompareTo(object obj)
-        {
-            if (!(obj is ZoomByAspectRatioSetting))
-                return 0;
-            return Aspect().CompareTo(((ZoomByAspectRatioSetting)obj).Aspect());
-        }
     }
 }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TopDown;
 
 
-   // [RequireComponent(typeof(CharacterAniamtor))]//之后再改
+   // [RequireComponent(typeof(CharacterAniamtor))]//TODO 之后再改
     public class WeaponHandler : MonoBehaviour
     {
         [SerializeField]
