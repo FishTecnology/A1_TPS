@@ -5,8 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Random = UnityEngine.Random;
 
-
-    public class Weapon : MonoBehaviour
+public class Weapon : MonoBehaviour
     {
     //====DATA=========
     public WeaponConfig wpConfig;
@@ -39,7 +38,7 @@ using Random = UnityEngine.Random;
         protected BoxCollider _collider;
     void Awake()
     {
-        wpFSM.InitFSM();
+        wpFSM.InitFSM(gameObject);
     }
 
         void Start()
@@ -54,7 +53,7 @@ using Random = UnityEngine.Random;
 
         void Update()
     {
-        wpFSM.Tick(wpFSM.GetCurState);
+        wpFSM.Tick(this.gameObject,wpFSM.GetCurState);
     }
 
         void OnTriggerEnter(Collider other)

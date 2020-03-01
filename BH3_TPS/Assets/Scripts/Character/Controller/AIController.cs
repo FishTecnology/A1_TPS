@@ -2,7 +2,7 @@
 using System.Collections;
 
     [RequireComponent(typeof(UnityEngine.AI.NavMeshAgent))]
-    public class AIController : Controller
+    public class AIController : CharaController
     {
 
         [SerializeField]

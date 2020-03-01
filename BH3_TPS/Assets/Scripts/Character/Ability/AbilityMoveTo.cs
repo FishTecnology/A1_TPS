@@ -3,17 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-
-public class AbilityMoveTo : AbilityBase
+[CreateAssetMenu(menuName ="Character/Ability/MoveTo")]
+public class AbilityMoveTo : Ability
 {
     Transform target;
     NavMeshAgent agent;
-
-    private void Start()
+    public override void Tick(GameObject target)
     {
-       // agent = GetComponent<NavMeshAgent>();
-
+       // Debug.Log(target.name);
     }
+    public override void OnEnter(GameObject target)
+    {
+        base.OnEnter(target);
+        // agent = GetComponent<NavMeshAgent>();
+    }
+
     private void FixedUpdate()
     {
         if (target!=null)

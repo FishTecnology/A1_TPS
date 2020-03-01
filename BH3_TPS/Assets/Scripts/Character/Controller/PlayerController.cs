@@ -9,7 +9,7 @@ using TopDown;
 ///不同角色需集成本Controller
 ///或者说，所有的角色的共有行为都在这里？——Controller里
 /// </summary>
-public class PlayerController : Controller//InputAction更为贴切
+public class PlayerController : CharaController//InputAction更为贴切
  {
    [SerializeField]float _inputDamping = 6f;
    [SerializeField]float _inputThreshold = 0.2f;
@@ -38,6 +38,7 @@ public class PlayerController : Controller//InputAction更为贴切
 
     protected override void Update()
     {
+        base.Update();
         HandleSkill();
     }
 
@@ -56,7 +57,7 @@ public class PlayerController : Controller//InputAction更为贴切
         
     }
 
-    public void HandleMovement()
+     void HandleMovement()
     {
         Vector3 _input = new Vector3();//0,0,0
 
@@ -106,7 +107,7 @@ public class PlayerController : Controller//InputAction更为贴切
         }
     }
 
-    public void HandleSkill()
+     void HandleSkill()
     {
 
         if (IsDead){ return; }
@@ -134,15 +135,15 @@ public class PlayerController : Controller//InputAction更为贴切
         float mouseRotation = (Input.GetAxis("Mouse ScrollWheel"));//这个是切换武器的，不再使用
         if (mouseRotation > 0)
         {
-            _Animator.WeaponHolder.EquipNextWeapon();
+            charaAnim.WeaponHolder.EquipNextWeapon();
         }
         else if (mouseRotation < 0)
         {
-            _Animator.WeaponHolder.EquipPrevWeapon();
+            charaAnim.WeaponHolder.EquipPrevWeapon();
         }
     }
 
-    public void HandleInput()
+     void HandleInput()
     {
         // var cam= Camera.main;
         ////鼠标左键

@@ -191,7 +191,7 @@ public class CharacterAniamtor : MonoBehaviour
 
     public void Move(Vector3 input)
     {
-        Debug.Log("动画系统已驱动");
+        //Debug.Log("动画系统已驱动");
         _animator.SetFloat("Speed", input.magnitude * _speed, 0f, Time.deltaTime);
     }
 }

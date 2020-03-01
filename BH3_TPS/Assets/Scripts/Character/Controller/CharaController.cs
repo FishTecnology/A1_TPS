@@ -3,11 +3,12 @@ using UnityEngine.Events;
 
 [RequireComponent(typeof(CharacterStats))]
 [RequireComponent(typeof(Locomotion))]
-public abstract class Controller : MonoBehaviour{
+public abstract class CharaController : MonoBehaviour{
     //A DATA读入分配
-    protected CharacterStats _stats;
-    protected CharacterAniamtor _Animator;
-    protected Locomotion _locomotion;
+    protected CharacterStats charaStats;    
+    protected CharacterAniamtor charaAnim; 
+    protected Locomotion loco;
+    protected bool _canControl = true;
 
     // public LayerMask movementMask;//可点击层
     //    public LayerMask iteractionMask;
@@ -17,7 +18,7 @@ public abstract class Controller : MonoBehaviour{
 
     // protected FSMSystem fsm;
 
-    protected StateSystem fsm = new StateSystem();
+    public StateSystem charaFSM = new StateSystem();// [SerializeField]protected 
     //C 事件监听
 
     public UnityAction<float> OnHit;
@@ -25,15 +26,20 @@ public abstract class Controller : MonoBehaviour{
 
     //==========Get================
 
-    public Controller GetController { get { return this; } }
 
-    protected  bool _canControl = true;
+    public CharaController GetController { get { return this; } }
+    public CharacterStats GetStats { get { return charaStats; } }
+    public CharacterAniamtor GetAniamtor { get { return charaAnim; } }
+    public Locomotion GetLocomotion { get { return loco; } }
+
+
     public  bool CanControl{ 
         get{return _canControl;}
         set{ _canControl = value;}
      }
+    //TODO 凡不涉及综合判断的均划归至Locomotion
     public  bool IsGround {
-       get { return _locomotion.IsGround; }
+       get { return loco.IsGround; }
     }
     public  bool CanJump
     {
@@ -44,51 +50,73 @@ public abstract class Controller : MonoBehaviour{
         get { return true; }
     }
     public virtual  bool IsDead {
-        get { return _stats.IsDead; } }
+        get { return charaStats.IsDead; } }
 
     #region Unity Thread
     protected virtual void Awake()
     {
         InitCharacter();
+
+        charaFSM.InitFSM(this.gameObject);
+
     }
     protected virtual void Start()
     {
 
     }
     protected virtual void Update() {
-        //  fsm.CurrentState.Tick();
-     
+       charaFSM.Tick(this.gameObject,charaFSM.GetCurState);   
     }
     protected virtual void FixedUpdate() { 
     
     }
     #endregion
+
     public virtual void InitCharacter()
     {
         if (!Application.isPlaying) { return; }
 
-        _Animator = GetComponentInChildren<CharacterAniamtor>();
-        if (_Animator == null)
+        //if (chara == null)
+        //{
+        //    chara = target.GetComponent<CharaController>();
+        //}
+        //else
+        //{
+        //    Debug.Log("No Controller found, deactiviating this controller");
+        //    target.SetActive(false);
+        //}
+        if (charaAnim == null)
+        {
+            charaAnim = GetComponentInChildren<CharacterAniamtor>();
+        }
+        else
         {
             Debug.Log("No pawn found, deactiviating this controller");
             gameObject.SetActive(false);
         }
 
-        _stats = GetComponent<CharacterStats>();
-        if (_stats == null)
+        if (charaStats == null)
+        {
+            charaStats = GetComponent<CharacterStats>();
+        }
+        else
         {
             Debug.Log("No stats found, deactiviating this controller");
+           gameObject.SetActive(false);
         }
 
-        _locomotion = GetComponent<Locomotion>();
-        if (_locomotion==null)
+        if (loco == null)
+        {
+            loco = GetComponent<Locomotion>();
+        }
+        else
         {
             Debug.Log("No locomotion found, deactiviating this controller");
+            gameObject.SetActive(false);
         }
-        InitFSM();
-        RegisterEvent();
+
+        // RegisterEvent();
     }
-//==================Unity Callback================
     public void OnCollisionEnter(Collision col)
     {
         
@@ -111,8 +139,8 @@ public abstract class Controller : MonoBehaviour{
     {
         if (CanControl&&!IsDead)
         {
-            _Animator.Move(input);
-            _locomotion.Move(input);
+            charaAnim.Move(input);
+            loco.Move(input);
         }
      
     }

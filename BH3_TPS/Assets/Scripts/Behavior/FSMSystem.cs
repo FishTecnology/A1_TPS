@@ -67,7 +67,7 @@ public class FSMSystem {
     /// 默认执行的状态
     /// </summary>
     /// <param name="stateId">State identifier.</param>
-    public void Tick(StateName stateId)
+    public void UpdateState(StateName stateId)
     {
         FSMState state;
         if (stateDict.TryGetValue(stateId, out state))

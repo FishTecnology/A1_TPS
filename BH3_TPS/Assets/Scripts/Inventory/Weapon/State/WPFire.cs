@@ -6,23 +6,22 @@ public class WPFire : State
 {
     public AudioClip shootSFX;
     public ParticleSystem shootVFX;
+    Weapon weapon;
 
     protected Weapon _wp;
 
     #region Override
-    public override void OnEnter()
-    {
-        base.OnEnter();
-    }
-    public override void Tick()
-    {
-        Shoot(_wp);
-    }
+
     #endregion
 
-
+    public override void Tick(GameObject wp)
+    {
+        
+        Shoot(_wp);
+    }
     void Shoot(Weapon wp)
     {
+        
         Debug.Log("Fire!");
         PlaySFX();
         PlayVFX();
@@ -36,5 +35,6 @@ public class WPFire : State
     {
 
     }
+
 
 }

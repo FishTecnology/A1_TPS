@@ -33,7 +33,7 @@ public class NPCController : MonoBehaviour {//WPController/Weapon
         system.AddState(patrolState);
         system.AddState(chaseState);
 
-        system.Tick(StateName.Patrol);
+        system.UpdateState(StateName.Patrol);
     }
 
  

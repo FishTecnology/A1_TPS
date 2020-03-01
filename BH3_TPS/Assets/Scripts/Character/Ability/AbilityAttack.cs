@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class AbilityAttack : State
+public class AbilityAttack : Ability
 {
     public UnityAction OnAttack;
 
-     CharacterStats characterStats;//一处引用
 
     //public void Start()
     //{
@@ -18,23 +17,19 @@ public class AbilityAttack : State
     //{
     //    characterStats.AtkCD -= Time.deltaTime;
     //}
-    public override void OnEnter()
-    {
-        base.OnEnter();
 
-    }
-    public override void Tick()
+    public override void Tick(GameObject target)
     {
         
     }
+
     public void Attack(CharacterStats targetStats)
     {
-        if (characterStats.AtkCD<=0)
+        if (targetStats.AtkCD<0)
         {
-            
+            targetStats.AtkCD -= Time.deltaTime;
         }
     }
-
 
 
 }

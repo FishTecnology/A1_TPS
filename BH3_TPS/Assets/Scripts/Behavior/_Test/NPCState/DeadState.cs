@@ -3,12 +3,12 @@ using System.Collections;
 
 public class DeadState : FSMState
 {
-    private GameObject m_target;
+    private UnityEngine.GameObject m_target;
     private Rigidbody m_ridgi;
     private Collider m_col;
 
 
-    public DeadState(GameObject target)
+    public DeadState(UnityEngine.GameObject target)
     {
         m_target = target;
         if (target.GetComponent<Collider>()!=null)

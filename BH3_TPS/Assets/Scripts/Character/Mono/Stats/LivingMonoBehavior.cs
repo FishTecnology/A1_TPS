@@ -14,7 +14,7 @@ public class LivingMonoBehavior : MonoBehaviour{
     //===================GET================
     public bool IsDead { get; private set; }
     public float GetCurHP { get; protected set; }
-    protected virtual bool GetCanTakeDamage(GameObject doer, Vector3 position)
+    protected virtual bool GetCanTakeDamage(UnityEngine.GameObject doer, Vector3 position)
     {
         return true;
     }

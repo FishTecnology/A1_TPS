@@ -869,6 +869,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f52bc33a51537a842b82148af02477e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  charaFSM:
+    graph:
+    - {fileID: 11400000, guid: 6fad14a3b9edcc14e9e47d94782ff076, type: 2}
   _inputDamping: 6
   _inputThreshold: 0.2
   _wpHandler: {fileID: 0}

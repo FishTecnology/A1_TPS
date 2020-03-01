@@ -5,35 +5,42 @@ using System.Collections.Generic;
 [System.Serializable]
 public class StateSystem //Behavior Graph
 {
-    [SerializeField]
-    private List<State> graph;
-    private State curState;
+   public List<State> graph;//不可能为每种状态机单独构建出一套系统啊// [SerializeField] private
 
+    private State curState;
     public State GetCurState { get { return curState; } set { } }
 
-    public void InitFSM()
+    public void InitFSM(GameObject target)
     {
-        if (graph != null && graph.Count != 0)
+       
+        if (graph.Count== 0)//graph != null &&
         {
-            curState = graph[0];//默认为第一个
+            Debug.Log("No state find in system: " + graph.Count);
         }
-        else
+        else//Size不为0，判断内部是否写入
         {
-            Debug.Log("No state find in system!");
+            for (int i = 0; i < graph.Count; i++)
+            {
+                if (graph[i] == null)
+                {
+                    Debug.Log("No state find in Graph");
+                }
+                curState = graph[0];//默认为第一个
+                curState.OnEnter(target);
+            }
         }
+
     }
 
-    public void Tick(State state)
+    public void Tick(GameObject target, State state) //检查graph中是否还存在此state
     {
-        if (graph.Contains(state))  //检查graph中是否还存在此state
+        if (graph.Contains(state)) 
         {
-            curState = state;
-            curState.OnEnter();
-            curState.Tick();
-            CheckTransitions(curState);
+            curState = state;      
+            curState.Tick(target);
+            CheckTransitions(target,curState);
         }
     }
-
 
     public void AddState(State newState)
     {
@@ -52,7 +59,7 @@ public class StateSystem //Behavior Graph
         }
     }
 
-    void CheckTransitions(State state)
+    void CheckTransitions(GameObject behavior, State state)
     {
         List<Transition> transitions = state.GetTransitions;
         if (transitions != null&&transitions.Count!=0)
@@ -69,7 +76,7 @@ public class StateSystem //Behavior Graph
                     {
                         if (graph.Contains(transitions[i].targetState))
                         {
-                            state.OnExit();//结束当前状态
+                            state.OnExit(behavior);//结束当前状态
                                            //状态机切换到指向状态
                             curState = transitions[i].targetState;
                         }
