@@ -18,6 +18,7 @@ public class WeaponData : IteamData
   
     [SerializeField] int damage;
     [SerializeField] int range;
+    [SerializeField] float fireRate = 0.3f;
     //Reload
  [SerializeField] float reloadDuration;
     //Ammon
@@ -33,6 +34,7 @@ public class WeaponData : IteamData
     //ShotGun
     public int spread;
 
+    private int curAmmo;
    
     //Actions
     public UnityEvent onMagzineReachZero;
@@ -40,4 +42,11 @@ public class WeaponData : IteamData
     public int GetDamage{ get { return damage; } }
     public FireMode GetFireMode { get { return fireMode; } }
     public int GetRange { get { return range; } }
+    public float GetFireRate { get { return fireRate; } }
+    public int GetCurAmmo { get { return curAmmo; } }
+
+    public void ReduceAmmo()
+    {
+        curAmmo--;
+    }
 }

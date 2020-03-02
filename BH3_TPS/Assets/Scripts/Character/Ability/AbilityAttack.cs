@@ -25,7 +25,7 @@ public class AbilityAttack : Ability
 
     public void Attack(CharacterStats targetStats)
     {
-        if (targetStats.AtkCD<0)
+        if (targetStats.AtkCD<0)//读秒
         {
             targetStats.AtkCD -= Time.deltaTime;
         }

@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 public class Weapon : MonoBehaviour
     {
     //====DATA=========
-    public WeaponConfig wpConfig;
+    public WeaponData wpData;
     //=========FSM
     public StateSystem wpFSM = new StateSystem();
 

@@ -36,7 +36,7 @@ public abstract class Ability : State//和State类似，只不过含参数
 
    protected virtual void FetchComponents(GameObject target)
     {
-        if (target.TryGetComponent<CharaController>(out CharaController ca))//GameObject.GetComponent相比，一个最大的区别是，当请求的Component不存在时，此方法不会在编辑器中分配内存。下面的屏幕截图是使用TryGetComponent测试的结果。
+        if (target.TryGetComponent(out CharaController ca))//GameObject.GetComponent相比，一个最大的区别是，当请求的Component不存在时，此方法不会在编辑器中分配内存。下面的屏幕截图是使用TryGetComponent测试的结果。
         {
             chara = ca;//https://www.cnblogs.com/murongxiaopifu/archive/2019/10/18/11697201.html
             loco = ca.GetLocomotion;
