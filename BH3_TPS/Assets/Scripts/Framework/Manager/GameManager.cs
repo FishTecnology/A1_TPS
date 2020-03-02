@@ -1,8 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-namespace TopDown
-{
+
     /// <summary>
     /// TODO 暂时先挂起来
     /// 实现功能
@@ -53,4 +52,4 @@ namespace TopDown
 
         }
     } 
-}
+

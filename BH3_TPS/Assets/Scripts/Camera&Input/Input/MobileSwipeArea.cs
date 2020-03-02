@@ -15,6 +15,7 @@ public class MobileSwipeArea : MobileInputComponent, IPointerDownHandler, IPoint
     private bool isDragging = false;
     private Vector2 previousTouchPosition;
 
+    public bool IsDragging { get { return isDragging; } }
     public void OnPointerDown(PointerEventData eventData)
     {
         pointerId = eventData.pointerId;

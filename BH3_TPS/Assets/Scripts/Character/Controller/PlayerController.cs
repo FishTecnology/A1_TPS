@@ -15,7 +15,18 @@ public class PlayerController : CharaController//InputAction更为贴切
    [SerializeField]float _inputThreshold = 0.2f;
 
    [SerializeField]  WeaponHandler _wpHandler;//骑士不死于徒手
-    //崩坏学园2里面的徽章，无武器的状态下可以打出武器的伤害
+                                              //崩坏学园2里面的徽章，无武器的状态下可以打出武器的伤害
+
+    Transform lockTarget;
+    public Transform LockTarget
+    {
+        get { return lockTarget; }
+        set
+        {
+
+        }
+    }
+
 
     InteractionLogic _interactionLogic;
 
@@ -65,8 +76,8 @@ public class PlayerController : CharaController//InputAction更为贴切
         if (IsDead) { return; }
 
         // Store the input axes.
-        float h = InputManager.GetAxis("Horizontal", true);
-        float v = InputManager.GetAxis("Vertical", true);
+        float h = InputManager.GetAxis("Horizontal", false);
+        float v = InputManager.GetAxis("Vertical", false);
 
         if (!CanControl || !CanMove)
         {
