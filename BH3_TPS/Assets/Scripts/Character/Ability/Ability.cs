@@ -21,8 +21,8 @@ public abstract class Ability : State//和State类似，只不过含参数
     public override void OnEnter(GameObject target)
     {
         base.OnEnter(target);
-        FetchComponents(target);
-        Debug.Log(chara.name);
+        SetUP(target);
+        //Debug.Log(chara.name);
 
     }
     public override void Tick(GameObject target)
@@ -34,7 +34,7 @@ public abstract class Ability : State//和State类似，只不过含参数
     //=====Transitions===============
     //Original:Bypass Dic
 
-   protected virtual void FetchComponents(GameObject target)
+   protected virtual void SetUP(GameObject target)
     {
         if (target.TryGetComponent(out CharaController ca))//GameObject.GetComponent相比，一个最大的区别是，当请求的Component不存在时，此方法不会在编辑器中分配内存。下面的屏幕截图是使用TryGetComponent测试的结果。
         {

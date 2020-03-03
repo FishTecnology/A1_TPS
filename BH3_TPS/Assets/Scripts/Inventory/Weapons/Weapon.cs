@@ -7,8 +7,33 @@ using Random = UnityEngine.Random;
 
 public class Weapon : MonoBehaviour
     {
-    //====DATA=========
+    public string WeaponName;
+    public enum TriggerMode
+    {
+        Semi, Auoto
+    }
+
+    public bool useMag;
+    public int magSize;
+
+    //握把
+    public Transform LeftHandle;
+    public Transform RightHandle;
+
     public WeaponData wpData;
+
+    //Weapon Config not interested
+    public Transform firePos;
+
+    [Header("SFX")]
+    public AudioClip[] attackFx;
+    public AudioClip emptyFx;
+    public AudioClip clipInFx;
+    public AudioClip clipOutFx;
+
+    //Listteners
+    //====DATA=========
+    //public WeaponData wpData;
     //=========FSM
     public StateSystem wpFSM = new StateSystem();
 
@@ -68,58 +93,79 @@ public class Weapon : MonoBehaviour
         void OnTriggerExit(Collider other)
         {
         }
+    #region ???
+    public virtual void SetAttacking(bool state)
+    {
+        if (!gameObject.activeSelf && !_collider)
+            return;
 
-        public virtual void SetAttacking(bool state)
-        {
-            if (!gameObject.activeSelf && !_collider)
-                return;
+        _collider.enabled = state;
+        _isAttacking = state;
+    }
 
-            _collider.enabled = state;
-            _isAttacking = state;
-        }
-
-        protected void Attack(UnityEngine.GameObject enemy)
-        {
+    protected void Attack(UnityEngine.GameObject enemy)
+    {
         Debug.Log("Attack!");
-            if (!gameObject.activeSelf)
-                return;
+        if (!gameObject.activeSelf)
+            return;
 
-            if (enemy.GetComponent<Rigidbody>())
-            {
-                Vector3 direction = (enemy.transform.position - transform.position);
-                enemy.GetComponent<Rigidbody>().AddForce(direction.normalized * _forceOnImpact);
-            }
+        if (enemy.GetComponent<Rigidbody>())
+        {
+            Vector3 direction = (enemy.transform.position - transform.position);
+            enemy.GetComponent<Rigidbody>().AddForce(direction.normalized * _forceOnImpact);
+        }
 
-            // find parent
-            CharacterStats enemyHealth = enemy.GetComponentInChildren<CharacterStats>();
-            if (enemyHealth && !enemyHealth.IsDead)
-            {
-              //  enemyHealth.ReduceHP(_damageOnHit, _player);
-            }
+        // find parent
+        CharacterStats enemyHealth = enemy.GetComponentInChildren<CharacterStats>();
+        if (enemyHealth && !enemyHealth.IsDead)
+        {
+            //  enemyHealth.ReduceHP(_damageOnHit, _player);
+        }
 
 
 
-            if (_hitPrefab)
-            {
+        if (_hitPrefab)
+        {
             UnityEngine.GameObject hitObject = (UnityEngine.GameObject)Instantiate(_hitPrefab, _hitTransform.position, Quaternion.identity);
-            }
-
-
-            PlayAttackSound(_hitTransform.position);
         }
 
-        public virtual bool IsReady()
+
+        PlayAttackSound(_hitTransform.position);
+    }
+
+    public virtual bool IsReady()
+    {
+        return gameObject.activeSelf && !_isAttacking;
+    }
+
+    protected virtual void PlayAttackSound(Vector3 position)
+    {
+
+        if (_sounds.Any())
         {
-            return gameObject.activeSelf && !_isAttacking;
+            AudioSource.PlayClipAtPoint(_sounds[Random.Range(0, _sounds.Count - 1)], position);
         }
+    }
+    #endregion
 
-        protected virtual void PlayAttackSound(Vector3 position)
+    public virtual void Init()
+    {
+        if (wpData == null)
         {
-
-            if (_sounds.Any())
-            {
-                AudioSource.PlayClipAtPoint(_sounds[Random.Range(0, _sounds.Count - 1)], position);
-            }
+            Debug.LogWarning("未载入数据，请检查！");//TODO ResourceManager进行加载
         }
-    } 
+    }
+    public virtual void Attack()//丰富多样的攻击方式，此处仅做参考
+    {
+        // Debug.Log("Fire will be launch in" + firePos+" and will cause"+wpData.GetDamage);
+        //Raycast Shot
+        RaycastHit hitInfo;
+        if (Physics.Raycast(firePos.transform.position, firePos.transform.forward, out hitInfo))
+        {
+            Debug.Log(hitInfo.collider.gameObject.name);
+        }
+
+    }
+    public virtual void Reload() { }
+} 
 

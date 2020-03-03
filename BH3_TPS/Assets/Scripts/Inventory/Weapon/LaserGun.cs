@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class LaserGun : WeaponBase, IHeatable
+public class LaserGun : Weapon, IHeatable
 {
     public UnityEngine.GameObject vfx_explosion;
 

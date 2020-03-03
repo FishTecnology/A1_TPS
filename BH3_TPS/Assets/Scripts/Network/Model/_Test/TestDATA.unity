@@ -134,27 +134,13 @@ GameObject:
   - component: {fileID: 310212100}
   - component: {fileID: 310212099}
   - component: {fileID: 310212103}
-  - component: {fileID: 310212098}
   m_Layer: 0
-  m_Name: CubeHanHan
+  m_Name: Entity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &310212098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 310212097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93525e25c905a0e4f98baebdacfea8e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  characterStats: {fileID: 11400000, guid: 8660c2b484ec4c049b6b2ee39f2f1fde, type: 2}
 --- !u!65 &310212099
 BoxCollider:
   m_ObjectHideFlags: 0

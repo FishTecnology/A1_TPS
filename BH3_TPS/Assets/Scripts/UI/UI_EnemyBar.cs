@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 敌人信息栏
 /// </summary>
-public class UI_EnemyBar : UI_Base
+public class UI_EnemyBar : UIBase
 {
 
 }

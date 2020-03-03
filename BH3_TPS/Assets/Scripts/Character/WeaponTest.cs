@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WeaponTest: MonoBehaviour
 {
-    public WeaponBase weapon;
+    public Weapon weapon;
 
     public TimeController timeCtr;//Acts like an skill
  
@@ -66,7 +66,7 @@ public class WeaponTest: MonoBehaviour
         {
             if (weapon)
             {
-                weapon.Fire();
+                weapon.Attack();
             }
         }
     }

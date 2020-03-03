@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 玩家数值面板
 /// </summary>
-public class UI_StatsBar : UI_Base
+public class UI_StatsBar : UIBase
 {
     #region 草稿
     //public enum SliderType
